@@ -5,7 +5,7 @@ description: >-
   Load this BEFORE doing any ACF work — planning, building, changing, or
   reviewing field groups — including mapping a page design or content copy to
   ACF fields, editing a post type's editor (repeaters, flexible content,
-  clone fields), touching acf-json or register_field_group PHP, or deciding
+  clone fields), touching acf-json or acf_add_local_field_group PHP, or deciding
   field order, labels, section names, default values, tabs, and publish-time
   validation. Even mid-project, load it rather than correcting fields one at
   a time.
