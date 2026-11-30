@@ -56,7 +56,10 @@ cover both Pro keys; don't use the Automatic Scheduling key.
 
 Check that the plugin accepted the key, rerun `wp plugin update <slug>`, and
 confirm the installed version with `wp plugin get <slug> --field=version`.
-Report the old and new versions on success. If activation or the retry still
+Report the old and new versions on success. If WP-CLI reports no update and the
+version is unchanged, report “activated, no update available / version unchanged”
+instead of a successful update, and check whether the alert's target version
+is already installed. If activation or the retry still
 fails, record the sanitized result rather than starting a fresh licence diagnosis.
 When alerts name the same plugin on several sites, batch the same fix and verify
 the result on each affected environment.
