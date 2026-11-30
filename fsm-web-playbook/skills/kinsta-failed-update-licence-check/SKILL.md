@@ -10,6 +10,8 @@ description: >-
 
 Use the affected site, environment, and plugin(s) from the alert. Check licences
 before looking at logs, testing for conflicts, or investigating other causes.
+Run steps 1–3 per failed plugin. If a step says to stop or leave this skill,
+do so only for that plugin and continue with the others in the alert.
 
 ## 1. Check the failed plugin first
 
