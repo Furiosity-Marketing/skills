@@ -59,7 +59,7 @@ apex) to preview affected tables before writing.
 1. Back up the staging database (and `wp-config.php` if editing it):
 
    ```bash
-   wp db export ~/private/db-bak-$(date +%F).sql --quiet
+   wp db export ~/private/db-bak-$(date +%Y%m%d-%H%M%S).sql --quiet
    ```
 
 2. If `DOMAIN_CURRENT_SITE` in `wp-config.php` still points to a live domain,
