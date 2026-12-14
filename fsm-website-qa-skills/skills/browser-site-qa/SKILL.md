@@ -132,6 +132,8 @@ Ticket/purchase pages that never reach `networkidle`: `domcontentloaded` + timed
 
 ### 7. Responsive screenshots
 
+**Before every screenshot** (including above-the-fold and Swiper captures), scroll down in viewport-sized steps, pausing at each step for lazy-loaded images to render. Stop when you reach the bottom and the page height stops growing, or after ~10 steps, whichever comes first. Return to the top before capturing. For a specific component or interaction state, reposition and set the state after returning to the top.
+
 Viewports: ~1440×900, ~768×1024, ~375×812. Homepage + 3–4 priority pages (above-the-fold unless a layout bug needs full page). Note mobile nav, hamburger, clipped content, empty templates.
 
 ### 8. Swiper (if present)
