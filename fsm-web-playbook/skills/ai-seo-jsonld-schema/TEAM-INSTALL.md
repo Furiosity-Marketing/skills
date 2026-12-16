@@ -37,7 +37,7 @@ cp -R ai-seo-jsonld-schema .cursor/skills/ai-seo-jsonld-schema
 
 ## Option C — Marketplace / team plugin
 
-Install `fsm-web-playbook` from the FSM skills marketplace. Keep `SKILL.md` at:
+Install `fsm-web-playbook` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-web-playbook`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at:
 
 ```text
 fsm-web-playbook/skills/ai-seo-jsonld-schema/SKILL.md

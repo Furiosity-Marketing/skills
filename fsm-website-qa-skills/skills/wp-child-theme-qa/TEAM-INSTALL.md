@@ -23,7 +23,7 @@ cp -R wp-child-theme-qa .cursor/skills/wp-child-theme-qa
 
 ## Option C — Marketplace / team plugin
 
-Install `fsm-website-qa-skills` from the FSM skills marketplace. Keep `SKILL.md` at the skill root (`skills/wp-child-theme-qa/`).
+Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at the skill root (`skills/wp-child-theme-qa/`).
 
 ## Package
 

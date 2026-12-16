@@ -21,7 +21,7 @@
     {
       "name": "fsm-web-playbook",
       "source": "fsm-web-playbook",
-      "description": "Furiosity Marketing WordPress workflows for JSON-LD schema and ACF field groups"
+      "description": "Furiosity Marketing WordPress workflows: JSON-LD schema, ACF field groups, Kinsta maintenance, and Insurance Board SafetyCentral tags"
     }
   ]
 }

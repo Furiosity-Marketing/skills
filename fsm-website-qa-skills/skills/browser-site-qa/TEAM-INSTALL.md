@@ -21,7 +21,7 @@ cp -R browser-site-qa .cursor/skills/browser-site-qa
 
 ## Option C — Marketplace / team plugin
 
-Install `fsm-website-qa-skills` from the FSM skills marketplace. Keep `SKILL.md` at the skill root (`skills/browser-site-qa/`).
+Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at the skill root (`skills/browser-site-qa/`).
 
 ## Package
 
