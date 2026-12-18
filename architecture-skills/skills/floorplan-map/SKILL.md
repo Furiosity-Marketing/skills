@@ -5,10 +5,21 @@ description: "Draw an interactive architecture map (floorplan) of a codebase, or
 
 # Floorplan (loader + workflow)
 
-Source of truth: https://github.com/haydenschmitty/floorplan. Skill at `skills/floorplan/` (SKILL.md, `scripts/*.mjs`, `references/`, `agents/`, `assets/`). Needs Node.
+Source of truth: https://github.com/haydenschmitty/floorplan at pinned revision `94f81b463b7617e06d873ac71323ce71644c8399`. Skill at `skills/floorplan/` (SKILL.md, `scripts/*.mjs`, `references/`, `agents/`, `assets/`). Needs Node.
 
 ## Bootstrap
-1. `git clone --depth 1 https://github.com/haydenschmitty/floorplan <scratch>/floorplan` in a fresh dir. When its docs mention `${CLAUDE_SKILL_DIR}`, interpret that as `<scratch>/floorplan/skills/floorplan`. Read its SKILL.md fully and follow it.
+1. Fetch pinned revision `94f81b463b7617e06d873ac71323ce71644c8399` rather than the moving default branch. In a fresh scratch directory:
+
+   ```bash
+   FLOORPLAN_SRC=$(mktemp -d)
+   git -C "$FLOORPLAN_SRC" init -q
+   git -C "$FLOORPLAN_SRC" remote add origin https://github.com/haydenschmitty/floorplan
+   git -C "$FLOORPLAN_SRC" fetch --depth 1 origin 94f81b463b7617e06d873ac71323ce71644c8399
+   git -C "$FLOORPLAN_SRC" checkout --detach 94f81b463b7617e06d873ac71323ce71644c8399
+   test "$(git -C "$FLOORPLAN_SRC" rev-parse HEAD)" = "94f81b463b7617e06d873ac71323ce71644c8399"
+   ```
+
+   If any step fails, troubleshoot network, proxy, or repository access; never disable TLS verification and never substitute current `main`. Update the SHA only intentionally, after reviewing upstream changes. When its docs mention `${CLAUDE_SKILL_DIR}`, interpret that as `$FLOORPLAN_SRC/skills/floorplan`. Read its SKILL.md fully. Devin adaptations in this loader win over Claude-specific upstream notes: do not write `CLAUDE.local.md`; add a project rules note only if the user says yes, following the project's existing rules setup.
 2. Run from the target codebase root (argument, else cwd). Check for an existing map with `node <dir>/scripts/status.mjs`.
 
 ## Workflow

@@ -5,11 +5,22 @@ description: "Build new websites/pages that look designed, not generated, using 
 
 # Hallmark (loader + core rules)
 
-Source of truth: https://github.com/Nutlope/hallmark (v2.0). Full skill at `skills/hallmark/` (SKILL.md, `references/`, `scripts/`, `agents/`).
+Source of truth: https://github.com/Nutlope/hallmark (v2.0) at pinned revision `04977e15f3dfd6ee4b74c887dac3eb52665d6c92`. Full skill at `skills/hallmark/` (SKILL.md, `references/`, `scripts/`, `agents/`).
 
 ## Bootstrap
-1. `git clone --depth 1 https://github.com/Nutlope/hallmark <scratch>/hallmark` into a fresh empty scratch dir (repo is large, ~120MB). If the clone fails, troubleshoot the network or proxy; never disable TLS verification.
-2. `<skill-dir>` = `<scratch>/hallmark/skills/hallmark`. Read its SKILL.md fully and follow it; load references only as it directs.
+1. Fetch pinned revision `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` into a fresh empty scratch dir (repo is large, ~120MB) rather than following the moving default branch:
+
+   ```bash
+   HALLMARK_SRC=$(mktemp -d)
+   git -C "$HALLMARK_SRC" init -q
+   git -C "$HALLMARK_SRC" remote add origin https://github.com/Nutlope/hallmark
+   git -C "$HALLMARK_SRC" fetch --depth 1 origin 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+   git -C "$HALLMARK_SRC" checkout --detach 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+   test "$(git -C "$HALLMARK_SRC" rev-parse HEAD)" = "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+   ```
+
+   If any step fails, troubleshoot network, proxy, or repository access; never disable TLS verification and never substitute current `main`. Update the SHA only intentionally, after reviewing upstream changes.
+2. `<skill-dir>` = `$HALLMARK_SRC/skills/hallmark`. Read its SKILL.md fully and follow it; load references only as it directs.
 3. Never use on an existing design unless the user names Hallmark (`redesign <path>`, `audit <path>`); read references/redesign.md first for those verbs. Any other change to an existing design is done as asked in the project's own system.
 
 ## The Floor (binds every output)

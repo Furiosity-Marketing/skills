@@ -31,20 +31,54 @@ Direct HTTP fetch (curl or a generic web fetch) is often blocked or gives you HT
 2. Extract every JSON-LD block by running this in the page context:
 
 ```js
-const scripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
-const data = scripts.map(s => { try { return JSON.parse(s.textContent); } catch(e) { return {error: e.message}; } });
-JSON.stringify({numScripts: scripts.length, types: data.map(d => d['@graph'] ? d['@graph'].map(n=>n['@type']) : d['@type'])}, null, 2);
+globalThis.__collectJsonLd = () => {
+  const scripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+  const parsed = scripts.map((script, scriptIndex) => {
+    try {
+      return { scriptIndex, data: JSON.parse(script.textContent) };
+    } catch (error) {
+      return { scriptIndex, error: error.message };
+    }
+  });
+
+  const expand = (value, scriptIndex) => {
+    const items = Array.isArray(value) ? value : [value];
+    return items.flatMap(item => {
+      if (!item || typeof item !== 'object') return [];
+      if (item['@graph']) return expand(item['@graph'], scriptIndex);
+      return [{ ...item, _scriptIndex: scriptIndex }];
+    });
+  };
+
+  const nodes = parsed.flatMap(entry => entry.error ? [] : expand(entry.data, entry.scriptIndex));
+  const parseErrors = parsed
+    .filter(entry => entry.error)
+    .map(({ scriptIndex, error }) => ({ scriptIndex, error }));
+
+  return { numScripts: scripts.length, parseErrors, nodes };
+};
+
+JSON.stringify((() => {
+  const result = globalThis.__collectJsonLd();
+  return {
+    numScripts: result.numScripts,
+    numNodes: result.nodes.length,
+    parseErrors: result.parseErrors,
+    types: result.nodes.map(node => node['@type'])
+  };
+})(), null, 2);
 ```
 
 3. Pull specific nodes for inspection as needed, e.g.:
 
 ```js
-const data = JSON.parse(document.querySelectorAll('script[type="application/ld+json"]')[0].textContent);
-const graph = data['@graph'] || [data];
-JSON.stringify(graph.find(n => n['@type']==='Organization' || (Array.isArray(n['@type'])&&n['@type'].includes('Organization'))), null, 2);
+JSON.stringify(globalThis.__collectJsonLd().nodes.filter(node => {
+  const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+  return types.includes('Organization');
+}), null, 2);
 ```
 
-Repeat for every URL in the task, and for a couple of pages the task DIDN'T list but structurally should have matching schema (see Step 3).
+The first extraction defines `globalThis.__collectJsonLd`; rerun it after navigating because each page has its own browser context and schema nodes. Repeat for every URL in the task, and for a couple of pages the task DIDN'T list but structurally should have matching schema (see Step 3).
 
 ## Step 2 — Structural validation
 
@@ -78,11 +112,11 @@ These caught real issues before and are worth checking every time, even if not e
 
 For each type actually present, check it against Google's *required* (not just recommended) properties for that rich result — being schema.org-valid doesn't guarantee eligibility. Quick reference for the types that come up most in these tasks:
 
-- **LocalBusiness / ProfessionalService**: requires `name`, `address` (with `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`), and `image` OR `logo` that actually resolves. Recommended: `telephone`, `openingHoursSpecification`, `geo`, `priceRange`.
-- **Organization**: requires `name`, `url`, `logo` (resolvable ImageObject with usable dimensions). Recommended: `sameAs`, `contactPoint`.
-- **MedicalOrganization** (subtype of Organization/LocalBusiness): same base requirements; recommended `medicalSpecialty` if applicable.
+- **LocalBusiness / ProfessionalService**: requires `name` and `address`; include as complete a `PostalAddress` as possible. `image` and `logo` are useful quality signals but are not required for standard local-business eligibility. Recommended: `telephone`, `openingHoursSpecification`, `geo`, `priceRange`.
+- **Organization**: Google lists no required properties. Add every relevant available property, especially `name`, `url`, and a resolvable `logo`; recommended: `sameAs`, `contactPoint`.
+- **MedicalOrganization**: do not inherit LocalBusiness requirements merely because the organization is medical. Apply the rules for the exact Google feature and type being evaluated; use LocalBusiness requirements only when the node genuinely represents a physical local business/location and uses a LocalBusiness subtype.
 - **Service**: no strict Google rich-result type of its own currently, but for it to be useful it should have `serviceType`, `provider` (resolvable @id), and ideally `areaServed`. A bare `name`/`url`/`provider` triplet is the minimum, not the target.
-- **BreadcrumbList**: every `ListItem` needs `position` and either `name`+`item` or a resolvable equivalent. A single-item breadcrumb (just "Home") is usually a sign the page's real breadcrumb trail wasn't wired in.
+- **BreadcrumbList**: requires `itemListElement` with at least two `ListItem` entries. Each entry requires `position`; `item` is required except on the final entry, and `name` is required unless the `item` Thing supplies it. When the final entry omits `item`, Google uses the containing page URL. A single-item breadcrumb (just "Home") is usually a sign the page's real breadcrumb trail wasn't wired in.
 
 If you're not certain a type qualifies for a live Google rich result, say so explicitly rather than asserting eligibility — Google's own requirements page for that type is the source of truth if the user wants to double check.
 

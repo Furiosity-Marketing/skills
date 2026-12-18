@@ -5,11 +5,22 @@ description: "UI/UX design intelligence with a searchable database of styles, pa
 
 # UI/UX Pro Max (loader + core workflow)
 
-Source of truth: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill. Skill at `.claude/skills/ui-ux-pro-max/` (SKILL.md, `data/`, `references/`, `scripts/search.py`). Sibling skills in `.claude/skills/`: banner-design, brand, design, design-system, slides, ui-styling.
+Source of truth: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill at pinned revision `0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5`. Skill at `.claude/skills/ui-ux-pro-max/` (SKILL.md, `data/`, `references/`, `scripts/search.py`). Sibling skills in `.claude/skills/`: banner-design, brand, design, design-system, slides, ui-styling.
 
 ## Bootstrap
-1. `git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill <scratch>/uiux` in a fresh dir. If the clone fails, troubleshoot the network or proxy; never disable TLS verification.
-2. `S=<scratch>/uiux/.claude/skills/ui-ux-pro-max`; run `python3 $S/scripts/search.py "<query>" ...` (no external deps). Read $S/SKILL.md for current details.
+1. Fetch pinned revision `0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5` in a fresh scratch dir rather than following the moving default branch:
+
+   ```bash
+   UIUX_SRC=$(mktemp -d)
+   git -C "$UIUX_SRC" init -q
+   git -C "$UIUX_SRC" remote add origin https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+   git -C "$UIUX_SRC" fetch --depth 1 origin 0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5
+   git -C "$UIUX_SRC" checkout --detach 0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5
+   test "$(git -C "$UIUX_SRC" rev-parse HEAD)" = "0c17f2c5cf3bb1fc5fc21eb5f30dbd47ef8653a5"
+   ```
+
+   If any step fails, troubleshoot network, proxy, or repository access; never disable TLS verification and never substitute current `main`. Update the SHA only intentionally, after reviewing upstream changes.
+2. `S=$UIUX_SRC/.claude/skills/ui-ux-pro-max`; run `python3 $S/scripts/search.py "<query>" ...` (no external deps). Read $S/SKILL.md for current details.
 
 ## When to apply
 Anything that changes how UI looks, feels, moves or is interacted with. Skip for pure backend/infra.
