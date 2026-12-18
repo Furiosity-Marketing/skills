@@ -45,7 +45,11 @@ globalThis.__collectJsonLd = () => {
     const items = Array.isArray(value) ? value : [value];
     return items.flatMap(item => {
       if (!item || typeof item !== 'object') return [];
-      if (item['@graph']) return expand(item['@graph'], scriptIndex);
+      if (item['@graph']) {
+        const children = expand(item['@graph'], scriptIndex);
+        const graphContainerOnly = Object.keys(item).every(key => key === '@context' || key === '@graph');
+        return [...(graphContainerOnly ? [] : [{ ...item, _scriptIndex: scriptIndex }]), ...children];
+      }
       return [{ ...item, _scriptIndex: scriptIndex }];
     });
   };
