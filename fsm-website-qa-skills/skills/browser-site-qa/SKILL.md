@@ -6,7 +6,7 @@ description: >-
   performance, SEO/meta, forms, Swiper states, and responsive screenshots. Use
   when the user asks for browser QA, frontend QA, site QA, Lighthouse audit,
   accessibility audit, or a visual/responsive QA pass on a staging or production
-  URL. Run locally or on a Cursor cloud sandbox — never on Kinsta (no npm).
+  URL. Run locally or in a Devin cloud session — never on Kinsta (no npm).
   Does not cover SSH/codebase hygiene — that is wp-child-theme-qa.
 ---
 
@@ -18,7 +18,7 @@ Automated, evidence-backed QA against a **live URL**. Browser half only — do *
 
 **Do not run this skill on Kinsta.** Staging/production hosts do not have npm. Never `npm install` / `npx playwright` / `lighthouse` on the server.
 
-Allowed: developer **local** machine (Cursor desktop) or a **Cursor cloud sandbox** with Node + npm. Hit `TARGET_URL` over HTTPS.
+Allowed: developer **local** machine (Devin CLI/Desktop) or a **Devin cloud session** with Node + npm. Hit `TARGET_URL` over HTTPS.
 
 If the current shell is SSH’d into Kinsta (`pwd` like `/www/.../public`): **stop** this pass. Use `wp-child-theme-qa` for SSH; run this skill from local or cloud.
 
@@ -44,11 +44,11 @@ Parse the user message first. **Do not start** until required fields are known. 
 | `KEY_PAGES` | No | Discover via sitemap / nav / REST |
 | `OUTPUT_DIR` | No | `<project-root>/reports/<slug>-qa/` |
 
-`<project-root>` = Cursor workspace / git root **on the machine running Node**. Never `~/reports`. Honor an explicit `OUTPUT_DIR`.
+`<project-root>` = Devin workspace / git root **on the machine running Node**. Never `~/reports`. Honor an explicit `OUTPUT_DIR`.
 
 **Known expected issues:** Note if still present. Do **not** flag them as new bugs. Put them in "Known / Expected".
 
-## Step 0 — Tooling (local or Cursor cloud only)
+## Step 0 — Tooling (local or Devin cloud only)
 
 Confirm on the **agent machine** (install if missing — never on Kinsta):
 

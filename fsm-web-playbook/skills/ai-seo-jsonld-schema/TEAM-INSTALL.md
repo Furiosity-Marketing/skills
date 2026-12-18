@@ -20,28 +20,21 @@ The skill asks once for missing required inputs. It always inspects the live
 graph, checks page-type and industry gaps, uses content from the provided site
 first, and returns a Schema Markup Validator link.
 
-## Option A — Cursor personal skill
+## Devin team plugin
+
+Install `fsm-web-playbook` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace:
 
 ```bash
-cp -R ai-seo-jsonld-schema ~/.cursor/skills/ai-seo-jsonld-schema
+devin plugins install Furiosity-Marketing/skills#fsm-web-playbook
 ```
 
-Restart Cursor or start a new Agent chat.
-
-## Option B — Project skill
+Installing the root meta-plugin also works:
 
 ```bash
-mkdir -p .cursor/skills
-cp -R ai-seo-jsonld-schema .cursor/skills/ai-seo-jsonld-schema
+devin plugins install Furiosity-Marketing/skills
 ```
 
-## Option C — Marketplace / team plugin
-
-Install `fsm-web-playbook` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-web-playbook`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at:
-
-```text
-fsm-web-playbook/skills/ai-seo-jsonld-schema/SKILL.md
-```
+Start a new session after installing, then invoke the skill as `/fsm-web-playbook:ai-seo-jsonld-schema` or ask for JSON-LD/schema work.
 
 ## Package
 

@@ -2,26 +2,23 @@
 
 Gives every teammate the same browser/frontend QA workflow. Invoke by asking for a browser QA / frontend QA / Lighthouse pass. The skill asks for any missing inputs — do not paste a filled prompt template.
 
-**Runtime:** local Cursor or a Cursor cloud sandbox with Node + npm. **Never on Kinsta** (no npm; do not install Playwright there). Pair SSH/code hygiene with `wp-child-theme-qa`.
+**Runtime:** local Devin CLI/Desktop or a Devin cloud session with Node + npm. **Never on Kinsta** (no npm; do not install Playwright there). Pair SSH/code hygiene with `wp-child-theme-qa`.
 
-## Option A — Cursor personal skills
+## Devin team plugin
 
-```bash
-cp -R browser-site-qa ~/.cursor/skills/browser-site-qa
-```
-
-Restart Cursor or start a new Agent chat.
-
-## Option B — Project skill (client repo)
+Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace:
 
 ```bash
-mkdir -p .cursor/skills
-cp -R browser-site-qa .cursor/skills/browser-site-qa
+devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills
 ```
 
-## Option C — Marketplace / team plugin
+Installing the root meta-plugin also works:
 
-Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at the skill root (`skills/browser-site-qa/`).
+```bash
+devin plugins install Furiosity-Marketing/skills
+```
+
+Start a new session after installing, then invoke the skill as `/fsm-website-qa-skills:browser-site-qa` or ask for a browser/frontend QA pass.
 
 ## Package
 

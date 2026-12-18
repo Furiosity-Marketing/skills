@@ -1,0 +1,8 @@
+{
+  "name": "ux-design-skills",
+  "version": "1.0.0",
+  "description": "Curated UX and frontend design skill loaders: Hallmark, Impeccable, taste-skill, and UI/UX Pro Max",
+  "author": { "name": "Furiosity Marketing" },
+  "license": "MIT",
+  "keywords": ["ux", "design", "frontend", "ui", "skill-loaders"]
+}

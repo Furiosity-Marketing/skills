@@ -2,28 +2,25 @@
 
 Gives every teammate the same SSH / child-theme hygiene workflow. Invoke by asking for a child theme QA / code hygiene pass. The skill asks for any missing inputs — do not paste a filled prompt template.
 
-Pairs with **browser-site-qa** (live URL). Browser QA runs **locally or on a Cursor cloud sandbox** — never on Kinsta (no npm).
+Pairs with **browser-site-qa** (live URL). Browser QA runs **locally or in a Devin cloud session** — never on Kinsta (no npm).
 
 You must be SSH’d into the client **development** environment, or provide `SSH_TARGET`, before the code pass can run.
 
-## Option A — Cursor personal skills
+## Devin team plugin
+
+Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace:
 
 ```bash
-cp -R wp-child-theme-qa ~/.cursor/skills/wp-child-theme-qa
+devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills
 ```
 
-Restart Cursor or start a new Agent chat.
-
-## Option B — Project skill (client repo)
+Installing the root meta-plugin also works:
 
 ```bash
-mkdir -p .cursor/skills
-cp -R wp-child-theme-qa .cursor/skills/wp-child-theme-qa
+devin plugins install Furiosity-Marketing/skills
 ```
 
-## Option C — Marketplace / team plugin
-
-Install `fsm-website-qa-skills` from the [Furiosity-Marketing/skills](https://github.com/Furiosity-Marketing/skills) marketplace. In Devin: `devin plugins install Furiosity-Marketing/skills#fsm-website-qa-skills`; in Cursor, add the repo as a team marketplace. Keep `SKILL.md` at the skill root (`skills/wp-child-theme-qa/`).
+Start a new session after installing, then invoke the skill as `/fsm-website-qa-skills:wp-child-theme-qa` or ask for a child theme QA / code hygiene pass.
 
 ## Package
 
