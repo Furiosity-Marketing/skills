@@ -47,8 +47,7 @@ globalThis.__collectJsonLd = () => {
       if (!item || typeof item !== 'object') return [];
       if (item['@graph']) {
         const children = expand(item['@graph'], scriptIndex);
-        const entityKeys = Object.keys(item).filter(key => key === '@type' || !key.startsWith('@'));
-        const graphContainerOnly = entityKeys.length === 0;
+        const graphContainerOnly = Object.keys(item).every(key => ['@context', '@graph', '@id', '@index'].includes(key));
         return [...(graphContainerOnly ? [] : [{ ...item, _scriptIndex: scriptIndex }]), ...children];
       }
       return [{ ...item, _scriptIndex: scriptIndex }];
