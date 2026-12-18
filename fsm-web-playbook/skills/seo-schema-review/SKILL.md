@@ -41,13 +41,22 @@ globalThis.__collectJsonLd = () => {
     }
   });
 
+  const graphWrapperKeys = new Set(['@context', '@graph', '@id', '@index']);
+  const jsonLdKeywords = new Set([
+    '@base', '@container', '@context', '@direction', '@graph', '@id', '@import', '@included',
+    '@index', '@json', '@language', '@list', '@nest', '@none', '@prefix', '@propagate',
+    '@protected', '@reverse', '@set', '@type', '@value', '@version', '@vocab'
+  ]);
+
   const expand = (value, scriptIndex) => {
     const items = Array.isArray(value) ? value : [value];
     return items.flatMap(item => {
       if (!item || typeof item !== 'object') return [];
       if (item['@graph']) {
         const children = expand(item['@graph'], scriptIndex);
-        const graphContainerOnly = Object.keys(item).every(key => ['@context', '@graph', '@id', '@index'].includes(key));
+        const graphContainerOnly = Object.keys(item).every(key =>
+          graphWrapperKeys.has(key) || (key.startsWith('@') && !jsonLdKeywords.has(key))
+        );
         return [...(graphContainerOnly ? [] : [{ ...item, _scriptIndex: scriptIndex }]), ...children];
       }
       return [{ ...item, _scriptIndex: scriptIndex }];
