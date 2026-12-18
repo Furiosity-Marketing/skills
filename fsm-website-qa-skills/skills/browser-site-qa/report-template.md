@@ -6,7 +6,7 @@ Use this structure for the final user-facing report. Fill every section; use "No
 # [SITE_NAME] Browser QA Report
 **Target:** [TARGET_URL]
 **Date:** [YYYY-MM-DD]
-**Runtime:** Local / Cursor cloud (not Kinsta)
+**Runtime:** Local / Devin cloud (not Kinsta)
 **Tooling:** Node · Playwright · Lighthouse · axe-core
 **Artifacts:** `[OUTPUT_DIR]` (project-local)
 
@@ -16,7 +16,7 @@ Use this structure for the final user-facing report. Fill every section; use "No
 
 | Tool | Status |
 |------|--------|
-| Runtime | Local / Cursor cloud — not Kinsta |
+| Runtime | Local / Devin cloud — not Kinsta |
 | Node / npm | … |
 | Playwright + Chromium | … |
 | Lighthouse CLI | … |

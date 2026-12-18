@@ -7,7 +7,7 @@ description: >-
   maintainability, and optional Figma token drift. Use when the user asks for
   child theme QA, code hygiene pass, WordPress/Divi codebase audit, SSH QA,
   plugin audit, or debug.log review. Does not cover browser/Lighthouse — use
-  browser-site-qa (local or Cursor cloud, never on Kinsta).
+  browser-site-qa (local or Devin cloud, never on Kinsta).
 ---
 
 # WordPress / Divi Child Theme QA (SSH)
@@ -38,7 +38,7 @@ Parse the user message first. **Do not start** until required fields are known. 
 | `FIGMA_URL` | No | Skip Figma step |
 | `OUTPUT_DIR` | No | `<project-root>/reports/<slug>-code-qa/` on the **local** machine |
 
-`<project-root>` = Cursor workspace / git root on the machine writing the report. Never `~/reports`. Never write reports onto Kinsta. Honor an explicit `OUTPUT_DIR`.
+`<project-root>` = Devin workspace / git root on the machine writing the report. Never `~/reports`. Never write reports onto Kinsta. Honor an explicit `OUTPUT_DIR`.
 
 **Known content gaps:** Note if still present. Do **not** flag as new bugs.
 
@@ -175,4 +175,4 @@ Only if `WP_DEBUG_LOG` is already on and the file exists. Tail, group unique mes
 ## Related
 
 - Team install: [TEAM-INSTALL.md](TEAM-INSTALL.md)
-- Companion: `browser-site-qa` (local or Cursor cloud only)
+- Companion: `browser-site-qa` (local or Devin cloud only)

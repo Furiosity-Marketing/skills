@@ -1,0 +1,8 @@
+{
+  "name": "architecture-skills",
+  "version": "1.0.0",
+  "description": "Codebase architecture mapping and documentation workflows, including the Floorplan loader",
+  "author": { "name": "Furiosity Marketing" },
+  "license": "MIT",
+  "keywords": ["architecture", "documentation", "codebase", "floorplan"]
+}

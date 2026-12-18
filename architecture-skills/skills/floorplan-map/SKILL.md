@@ -1,0 +1,18 @@
+---
+name: "floorplan-map"
+description: "Draw an interactive architecture map (floorplan) of a codebase, or a blueprint from a PRD, using haydenschmitty/floorplan. Use to visualize, document or onboard onto code."
+---
+
+# Floorplan (loader + workflow)
+
+Source of truth: https://github.com/haydenschmitty/floorplan. Skill at `skills/floorplan/` (SKILL.md, `scripts/*.mjs`, `references/`, `agents/`, `assets/`). Needs Node.
+
+## Bootstrap
+1. `git clone --depth 1 https://github.com/haydenschmitty/floorplan <scratch>/floorplan` in a fresh dir. When its docs mention `${CLAUDE_SKILL_DIR}`, interpret that as `<scratch>/floorplan/skills/floorplan`. Read its SKILL.md fully and follow it.
+2. Run from the target codebase root (argument, else cwd). Check for an existing map with `node <dir>/scripts/status.mjs`.
+
+## Workflow
+- Existing map: `scripts/refresh.mjs <root>` (carries descriptions, flags changes), do only what its NEXT list says, then recent.mjs, build, open.
+- No code yet (PRD/description): blueprint path — read references/blueprint.md and schema.md, write floorplan/plan.json and architecture.json, run plan.mjs then build.mjs, open.
+- First run: 1 `scripts/scan.mjs <root>` (use the summary, not scan.json). 2 Read references/schema.md and choosing-boundaries.md. 3 Skim READMEs, manifests, entrypoints. 4 Write floorplan/architecture.json: 3-9 top-level nodes, 3-12 children, globs covering >90% of files, external nodes for DBs/services, a summary for every node, 1-3 flows, a 3-8 stop tour; plain language for non-technical owners. 5 `scripts/build.mjs <root>` and fix until clean. 6 `scripts/describe.mjs <root>` writes worksheets; fill descriptions/*.json for every file and route (read references/writing-descriptions.md; parallelize above ~150 files); rebuild to 100%. 7 `scripts/recent.mjs` then write floorplan/recent-work.json (title, request, summary, items with change+note). 8 `scripts/open.mjs <root>` (use --no-open when an in-app browser exists); report the URL, a 3-5 line architecture summary, and high-severity Health items (never repeat secret values).
+- Floorplan output stays out of git (own .gitignore). Add a project rules note only if the user says yes, following the project's existing rules setup (for example `AGENTS.md` or `.devin/`). Don't hand-edit graph.json or index.html.

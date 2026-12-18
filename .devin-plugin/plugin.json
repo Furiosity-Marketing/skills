@@ -1,8 +1,8 @@
 {
   "name": "fsm-skills",
-  "version": "1.1.0",
-  "description": "FSM agency skills: UI/animation, WordPress QA, and repeatable web development workflows",
-  "author": { "name": "FSM Agency" },
+  "version": "1.2.0",
+  "description": "Furiosity Marketing agency skills: UX/design, UI/animation, WordPress QA, architecture mapping, and repeatable web development workflows",
+  "author": { "name": "Furiosity Marketing" },
   "repository": "https://github.com/Furiosity-Marketing/skills",
   "license": "MIT",
   "skills": [],
@@ -11,6 +11,16 @@
       "source": "git-subdir",
       "url": "https://github.com/Furiosity-Marketing/skills.git",
       "path": "emil-ui-skills"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/Furiosity-Marketing/skills.git",
+      "path": "ux-design-skills"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/Furiosity-Marketing/skills.git",
+      "path": "architecture-skills"
     },
     {
       "source": "git-subdir",
