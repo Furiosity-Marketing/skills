@@ -55,7 +55,7 @@ globalThis.__collectJsonLd = () => {
       if (item['@graph']) {
         const children = expand(item['@graph'], scriptIndex);
         const graphContainerOnly = Object.keys(item).every(key =>
-          graphWrapperKeys.has(key) || (key.startsWith('@') && !jsonLdKeywords.has(key))
+          graphWrapperKeys.has(key) || (/^@[A-Za-z]+$/.test(key) && !jsonLdKeywords.has(key))
         );
         return [...(graphContainerOnly ? [] : [{ ...item, _scriptIndex: scriptIndex }]), ...children];
       }
