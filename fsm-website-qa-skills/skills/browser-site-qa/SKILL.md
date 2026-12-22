@@ -162,7 +162,7 @@ Use when reviewing a developer's work against a task, revision list, change doc,
 - **Read-only.** Do not apply code, theme, or CMS fixes, even small ones, unless the user explicitly asks you to fix them. Add findings to the developer's fix list instead.
 - **Cite the exact source.** For each item checked, cite the doc and section, task or revision, or Figma node link. Do not add change requests you cannot trace to a source.
 - **Honor newer feedback.** Review feedback in chronological order. When a newer request supersedes older feedback on the same item, follow the newer request and note what it supersedes.
-- **Verify images visually.** Compare rendered screenshots of swapped or updated images against the source before marking them done or missing. Do not rely on filenames alone.
+- **Verify images visually.** Photos are often swapped under a different file name. Compare rendered screenshots against the source before marking an image change done or missing; do not rely on filenames alone, and treat items already marked done in the change doc as done unless a screenshot shows with certainty they are not.
 
 ## Severity rubric
 
