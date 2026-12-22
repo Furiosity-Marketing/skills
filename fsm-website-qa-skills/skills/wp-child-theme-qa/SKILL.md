@@ -24,6 +24,8 @@ Same inputs → same check set. Documented caps. Skip with a reason — never si
 
 ## Inputs — ask if missing
 
+**Site-build / launch-standards lookup only:** If the user is asking for Furiosity WordPress/Divi build or launch standards rather than running an SSH QA pass, skip this input gate and go directly to **Furiosity WordPress / Divi launch standards** below.
+
 Parse the user message first. **Do not start** until required fields are known. Do not invent URLs, SSH targets, or site names.
 
 1. Use any field already provided.
