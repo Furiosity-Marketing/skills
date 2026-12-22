@@ -241,8 +241,8 @@ Not shell. Agent steps:
 ## Launch standards (read-only spot checks)
 
 ```bash
-# Background videos: check child theme for video performance patch and flag non-Cloudflare Stream background MP4s
-rg -n -i 'cloudflarestream|et_pb_preload|is-bg-ready|background-video-poster' "$CHILD_THEME_PATH" --glob '!node_modules/**' || true
+# Background videos: check child theme for video performance patch or template <video> embeds, and flag non-Cloudflare Stream background MP4s
+rg -n -i 'cloudflarestream|et_pb_preload|is-bg-ready|background-video-poster|et-pb-background-video|background_video_mp4|<video\b' "$CHILD_THEME_PATH" --glob '!node_modules/**' || true
 FRONT_ID="$(wp option get page_on_front 2>/dev/null || true)"
 [ -n "$FRONT_ID" ] && [ "$FRONT_ID" != "0" ] && wp post get "$FRONT_ID" --field=post_content 2>/dev/null | rg -o 'background_video_mp4[^"'\''}]*["'\''][^"'\'']+\.mp4[^"'\'']*|"mp4"\s*:\s*"[^"]+\.mp4[^"]*"' || true
 
