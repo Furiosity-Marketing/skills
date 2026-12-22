@@ -75,6 +75,7 @@ QA Progress:
 - [ ] 7 Responsive screenshots
 - [ ] 8 Swiper (if present)
 - [ ] 9 WordPress extras
+- [ ] Developer-handoff QA (if reviewing a developer's work)
 - [ ] Report delivered
 ```
 
@@ -153,6 +154,15 @@ If Swiper markup/classes exist (`swiper`, `swiper-button-next/prev`, `swiper-pag
 - FacetWP: if present, listing still renders without depending on filter DOM; filters and listing are separate UI.
 - Gravity Forms / Divi contact: submit present, required fields, no live spam (see step 6).
 - `target=_blank` without `rel="noopener"` or `rel="noreferrer"` → Minor unless payment/PII flow.
+
+## Developer-handoff QA
+
+Use when reviewing a developer's work against a task, revision list, change doc, or Figma before handoff or launch.
+
+- **Read-only.** Do not apply code, theme, or CMS fixes, even small ones, unless the user explicitly asks you to fix them. Add findings to the developer's fix list instead.
+- **Cite the exact source.** For each item checked, cite the doc and section, task or revision, or Figma node link. Do not add change requests you cannot trace to a source.
+- **Honor newer feedback.** Review feedback in chronological order. When a newer request supersedes older feedback on the same item, follow the newer request and note what it supersedes.
+- **Verify images visually.** Compare rendered screenshots of swapped or updated images against the source before marking them done or missing. Do not rely on filenames alone.
 
 ## Severity rubric
 
