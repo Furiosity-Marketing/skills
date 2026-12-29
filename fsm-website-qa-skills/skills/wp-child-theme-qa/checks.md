@@ -238,8 +238,28 @@ Not shell. Agent steps:
 
 ---
 
+## Launch standards (read-only spot checks)
+
+```bash
+# Background videos: check child theme for video performance patch or template <video> embeds, and flag non-Cloudflare Stream background MP4s
+rg -n -i 'cloudflarestream|et_pb_preload|is-bg-ready|background-video-poster|et-pb-background-video|background_video_mp4|<video\b' "$CHILD_THEME_PATH" --glob '!node_modules/**' || true
+FRONT_ID="$(wp option get page_on_front 2>/dev/null || true)"
+[ -n "$FRONT_ID" ] && [ "$FRONT_ID" != "0" ] && wp post get "$FRONT_ID" --field=post_content 2>/dev/null | rg -o 'background_video_mp4[^"'\''}]*["'\''][^"'\'']+\.mp4[^"'\'']*|"mp4"\s*:\s*"[^"]+\.mp4[^"]*"' || true
+
+# AIOSEO alt-text Divi output fix
+rg -n '_wp_attachment_image_alt|fill_missing_img_alt|divi/image' "$CHILD_THEME_PATH" --glob '*.php' --glob '!node_modules/**' || true
+
+# Accessibility statement page (compare against https://furiositymarketing.com/accessibility-statement/)
+wp post list --post_type=page --name=accessibility-statement --fields=ID,post_title,post_status,post_name --format=table 2>/dev/null || true
+
+# Divi JS-linked card single-stage hover (.et_clickable mirroring contained .et_pb_button hover)
+rg -n 'et_clickable' "$CHILD_THEME_PATH" --glob '*.css' --glob '!node_modules/**' || true
+```
+
+---
+
 ## Severity / track reminders
 
 - Secrets, parent edits, numbered Divi selectors, `.fsm_*` CSS, PHP 8.1+ child/custom-plugin log issues, PHP fatals → **Critical** + **Developer Action**
-- Scattered module CSS, redundant plugins, missing shortcode docs, FacetWP bundled shortcodes, duplicate jQuery/Swiper, missing Swiper states → usually **Moderate**
+- Scattered module CSS, redundant plugins, missing shortcode docs, FacetWP bundled shortcodes, duplicate jQuery/Swiper, missing Swiper states, launch-standard gaps → usually **Moderate**
 - Token duplication, `!important` habits, PHP prefix preference → **Coaching Note** unless blocking

@@ -1,13 +1,17 @@
 ---
 name: wp-child-theme-qa
 description: >-
-  Runs a read-only WordPress/Divi child-theme code hygiene QA pass over SSH.
-  Covers theme structure, CSS practices, PHP/security, FacetWP shortcode split,
-  Swiper states, placeholder/debug/secret greps, plugin audit, PHP 8.1+ debug.log,
-  maintainability, and optional Figma token drift. Use when the user asks for
-  child theme QA, code hygiene pass, WordPress/Divi codebase audit, SSH QA,
-  plugin audit, or debug.log review. Does not cover browser/Lighthouse — use
-  browser-site-qa (local or Devin cloud, never on Kinsta).
+  Runs a read-only WordPress/Divi child-theme code hygiene QA pass over SSH and
+  checks Furiosity WordPress/Divi launch standards. Covers theme structure, CSS
+  practices, PHP/security, FacetWP shortcode split, Swiper states, launch
+  standards (Cloudflare Stream + HandBrake background video policy and video
+  performance patch, AIOSEO alt-text Divi output fix, accessibility-statement
+  boilerplate, single-stage hover on Divi JS-linked cards), placeholder/debug/
+  secret greps, plugin audit, PHP 8.1+ debug.log, maintainability, and optional
+  Figma token drift. Use when the user asks for child theme QA, code hygiene
+  pass, WordPress/Divi codebase audit, launch readiness / site-build standards,
+  SSH QA, plugin audit, or debug.log review. Does not cover browser/Lighthouse
+  — use browser-site-qa (local or Devin cloud, never on Kinsta).
 ---
 
 # WordPress / Divi Child Theme QA (SSH)
@@ -19,6 +23,8 @@ Read-only codebase hygiene against a **development site over SSH**. Code half on
 Same inputs → same check set. Documented caps. Skip with a reason — never silent omit. Never invent `KNOWN_CONTENT_GAPS`. Never use a prior client as defaults.
 
 ## Inputs — ask if missing
+
+**Site-build / launch-standards lookup only:** If the user is asking for Furiosity WordPress/Divi build or launch standards rather than running an SSH QA pass, skip this input gate and go directly to **Furiosity WordPress / Divi launch standards** below.
 
 Parse the user message first. **Do not start** until required fields are known. Do not invent URLs, SSH targets, or site names.
 
@@ -119,6 +125,7 @@ Read-only greps (cap volume). Skip if `rg` missing.
 - FacetWP: listing + filter bundled in one custom shortcode (`facetwp facet` + `facetwp template` in the same handler); `search_bar_hidden` / `show_search` workarounds
 - Duplicate jQuery or Swiper (child + plugin + CDN). Mixed CDN + bundled → Moderate
 - Hardcoded credentials vs `wp-config.php` constants (do not edit wp-config)
+- Furiosity WordPress / Divi launch standards (see section below)
 
 Do **not** implement fixes in this pass.
 
@@ -146,12 +153,30 @@ Only if `WP_DEBUG_LOG` is already on and the file exists. Tail, group unique mes
 
 **If provided:** load `/figma-design-to-code` first; parse `fileKey` / `nodeId`; MCP `get_variable_defs` then `get_design_context` / `get_screenshot`; compare to Step 2 tokens. If MCP unavailable, skip with reason — do not guess.
 
+## Furiosity WordPress / Divi launch standards
+
+Check these agency standards during child-theme QA (read-only: report gaps as Developer Actions) and follow them when building or polishing WordPress/Divi client sites:
+
+- **Background video policy & Furiosity video performance patch:**
+  - Host background videos in **Cloudflare Stream** (not local WordPress uploads). Optimize source videos in **HandBrake** with the Furiosity template first unless already optimized.
+  - Apply the Furiosity Divi video performance patch (reference: `Furiosity-Marketing/furiosity-marketing` — `functions/performance.php`, `assets/js/divi-background-video-poster.js`, `assets/css/theme.css`):
+    - Preload the Cloudflare Stream thumbnail (`/thumbnails/thumbnail.jpg?height=...`, desktop + phone if separate breakpoint MP4) in `wp_head` (`fetchpriority="high"`) and paint it as the hero section CSS `background-image` (`background-size: cover`) to eliminate black first paint; inject `poster="..."` on rendered hero `<video>` markup.
+    - Strip Divi's `et_pb_preload` class early (`wp_head` + `MutationObserver`) and override `.et_pb_preload` CSS so Divi does not blank hero copy/CTAs or show Divi's `preloader.gif` loading spinner while waiting for `canplay`.
+    - Reveal `.et-pb-background-video` (`.is-bg-ready`) only after a frame exists and cover-fit sizes the player, lock `.mejs-container` / `video` full-bleed with `object-fit: cover` to prevent CLS, bump `preload="none"` → `"metadata"`, and respect `prefers-reduced-motion: reduce`.
+- **AIOSEO alt-text generation & Divi output fix:**
+  - Use **AIOSEO AI alt text generation** to populate missing Media Library alt text (`_wp_attachment_image_alt`); if AI credits are unavailable, refresh the AIOSEO license key.
+  - Divi omits `alt` on rendered images (especially Divi Image / Loop dynamic images) even when Media Library/AIOSEO alt text exists. Port the Furiosity theme fix (reference: `Furiosity-Marketing/furiosity-marketing` `accessibility/accessibility.php` — `furiosity_a11y_fill_missing_img_alt` hooked on `render_block` for `divi/image`, or equivalent rendered-HTML filter): for any Divi `<img>` lacking `alt`, look up `_wp_attachment_image_alt` via `wp-image-{ID}` and inject `alt="..."`, falling back to `alt=""` instead of omitting the attribute. Do not add `<img title>` tooltips.
+- **Accessibility statement boilerplate:**
+  - Every site should publish `/accessibility-statement/` based on the Furiosity boilerplate standard at `https://furiositymarketing.com/accessibility-statement/` (customized with the client's name and contact details). Flag a missing page, placeholder copy, or material deviations from the boilerplate.
+- **Single-stage hover on Divi JS-linked cards:**
+  - When a card/column/group uses a Divi JS link (`.et_clickable`) and contains a button/CTA (`.et_pb_button`), do not leave a two-stage hover (card lifting on card hover, button only changing on direct button hover). Mirror the contained button/CTA hover state on `.et_clickable:hover` and `.et_clickable:focus-within` so hovering or focusing the card triggers both states together (reference: `Furiosity-Marketing/furiosity-marketing` `assets/css/theme.css`).
+
 ## Finding classification
 
 | Severity | Use when |
 |----------|----------|
 | **Critical** | Secrets, parent theme edited, PHP 8.1+ fatals/deprecations in child/custom plugins, debug in production path, numbered Divi selectors, `.fsm_*` classes, unusable Swiper |
-| **Moderate** | Scattered module CSS, inactive redundant plugins, missing shortcode docs, FacetWP bundled shortcodes, duplicate jQuery/Swiper, missing Swiper states, enqueue bypass |
+| **Moderate** | Scattered module CSS, inactive redundant plugins, missing shortcode docs, FacetWP bundled shortcodes, duplicate jQuery/Swiper, missing Swiper states, enqueue bypass, launch-standard gaps (local background video or missing video performance patch, missing AIOSEO Divi alt-text fix, missing/non-standard accessibility statement, two-stage `.et_clickable` card hover) |
 | **Minor** | Token literals, `!important` habits, naming polish (not `fsm_` CSS) |
 
 | Track | Use when |

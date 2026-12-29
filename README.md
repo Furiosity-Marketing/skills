@@ -63,7 +63,7 @@ These are lightweight loader skills. They clone their upstream source repository
 ### fsm-website-qa-skills
 
 - **[browser-site-qa](./fsm-website-qa-skills/skills/browser-site-qa/SKILL.md)** — Browser/frontend QA of a live URL with Playwright, axe-core and Lighthouse: links, console errors, accessibility, performance, SEO, forms, Swiper states and responsive screenshots. Runs on the agent machine or in a Devin cloud session, never on Kinsta.
-- **[wp-child-theme-qa](./fsm-website-qa-skills/skills/wp-child-theme-qa/SKILL.md)** — Read-only WordPress/Divi child-theme code hygiene pass over SSH: structure, CSS, PHP security, FacetWP, debug and secret greps, plugin audit, `debug.log`.
+- **[wp-child-theme-qa](./fsm-website-qa-skills/skills/wp-child-theme-qa/SKILL.md)** — Read-only WordPress/Divi child-theme code hygiene pass over SSH plus Furiosity WordPress/Divi launch standards: structure, CSS, PHP security, FacetWP, background video policy & performance patch, AIOSEO alt-text Divi fix, accessibility-statement boilerplate, single-stage linked-card hover, debug/secret greps, plugin audit, `debug.log`.
 
 ### fsm-web-playbook
 
