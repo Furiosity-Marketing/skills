@@ -1,0 +1,11 @@
+{
+  "name": "furiosity-divi5-migration-lighthouse-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable Lighthouse page-sampling runner for FSM pre/post migration baselines.",
+  "dependencies": {
+    "lighthouse": "13.7.0",
+    "playwright-core": "1.65.2"
+  }
+}

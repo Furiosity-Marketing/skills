@@ -8,7 +8,7 @@ Agent skills for Furiosity Marketing: UX and frontend design, UI and animation c
 | [`ux-design-skills`](./ux-design-skills) | UX and frontend design loaders for Hallmark, Impeccable, taste-skill, and UI/UX Pro Max |
 | [`architecture-skills`](./architecture-skills) | Codebase architecture mapping and documentation workflows |
 | [`fsm-website-qa-skills`](./fsm-website-qa-skills) | WordPress site QA: browser/frontend audit and child-theme code hygiene over SSH |
-| [`fsm-web-playbook`](./fsm-web-playbook) | WordPress workflows: JSON-LD schema, schema review, ACF field groups, Kinsta maintenance, Insurance Board SafetyCentral tags |
+| [`fsm-web-playbook`](./fsm-web-playbook) | WordPress workflows: Divi 4 → Divi 5 migrations, JSON-LD schema, schema review, ACF field groups, Kinsta maintenance, Insurance Board SafetyCentral tags |
 
 ## Install
 
@@ -67,6 +67,7 @@ These are lightweight loader skills. They clone their upstream source repository
 
 ### fsm-web-playbook
 
+- **[furiosity-divi5-migration](./fsm-web-playbook/skills/furiosity-divi5-migration/SKILL.md)** — Orchestrates a controlled Divi 4 → Divi 5 migration on staging: inventory, Lighthouse baselines, conversion-defect remediation, rendered QA, and production turnover/runbook. Self-contained (scripts + references bundled); see its TEAM-INSTALL.md for per-machine prerequisites.
 - **[acf-field-group-conventions](./fsm-web-playbook/skills/acf-field-group-conventions/SKILL.md)** — Conventions for designing and changing Advanced Custom Fields field groups (Local JSON, `acf_add_local_field_group`, repeaters, flexible content). Load before any ACF work.
 - **[ai-seo-jsonld-schema](./fsm-web-playbook/skills/ai-seo-jsonld-schema/SKILL.md)** — Audits and extends one page's JSON-LD graph (Yoast or All in One SEO) through the child theme, ending with a Schema Markup Validator link.
 - **[seo-schema-review](./fsm-web-playbook/skills/seo-schema-review/SKILL.md)** — Reviews an AI SEO JSON-LD task or deliverable against what was requested and what is actually live, including per-location/per-county granularity, dangling `@id` references, duplication, and Rich Results eligibility.
