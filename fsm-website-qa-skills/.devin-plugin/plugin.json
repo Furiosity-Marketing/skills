@@ -1,6 +1,6 @@
 {
   "name": "fsm-website-qa-skills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Furiosity Marketing WordPress site QA skills: browser/frontend audit and child-theme SSH hygiene",
   "author": { "name": "Furiosity Marketing" },
   "keywords": ["wordpress", "divi", "qa", "accessibility", "lighthouse"]
